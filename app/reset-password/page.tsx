@@ -1,0 +1,2 @@
+import {PasswordUpdate} from '@/components/password-reset';
+export default function ResetPassword(){return <main className="grid min-h-[70vh] place-items-center px-5 py-12"><div className="w-full max-w-md rounded-xl border border-white/10 bg-panel p-8"><p className="admin-label mb-2">Account recovery</p><h1 className="display mb-6 text-3xl font-extrabold">Choose a new password</h1><PasswordUpdate/></div></main>}

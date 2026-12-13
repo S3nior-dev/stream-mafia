@@ -1,0 +1,1 @@
+import {tmdb} from '@/lib/tmdb';export async function searchTmdb(q:string){if(!q)return[];try{const d=await tmdb<any>('/search/multi',{query:q,include_adult:'false'});return(d?.results||[]).filter((x:any)=>['movie','tv'].includes(x.media_type))}catch{return[]}}
