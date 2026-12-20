@@ -1,2 +1,20 @@
-import Link from 'next/link';import Image from 'next/image';import { img,label,year,type Title } from '@/lib/types';
-export function TitleCard({item}:{item:Title}){const type=item.media_type||'movie';return <Link href={`/${type}/${item.id}`} className="group relative block min-w-[145px] overflow-hidden rounded-md bg-panel sm:min-w-[175px]"><div className="relative"><Image src={img(item.poster_path)} alt={label(item)} width={350} height={525} className="poster w-full transition duration-300 group-hover:scale-[1.04]"/><span className={`absolute left-2 top-2 rounded px-2 py-1 text-[10px] font-bold ${item.available?'bg-accent':'bg-black/75'}`}>{item.available?'PLAYABLE':'DETAILS'}</span></div><div className="p-3"><p className="truncate text-sm font-semibold">{label(item)}</p><p className="mt-1 text-xs text-zinc-400">{year(item)} {item.vote_average?`· ★ ${item.vote_average.toFixed(1)}`:''}</p></div></Link>}
+import Link from 'next/link';
+import Image from 'next/image';
+import {img,label,year,type Title} from '@/lib/types';
+
+export function TitleCard({item,rail=false}:{item:Title;rail?:boolean}) {
+  const type=item.media_type||'movie';
+  return <Link prefetch={false} href={`/${type}/${item.id}`}
+    className={`group block min-w-0 ${rail?'w-[42vw] max-w-[190px] shrink-0 sm:w-[170px] lg:w-[190px]':'w-full'}`}>
+    <div className="relative aspect-[2/3] overflow-hidden rounded-md bg-[#191b20]">
+      <Image src={img(item.poster_path)} alt={label(item)} fill
+        sizes={rail?'(max-width: 639px) 42vw, 190px':'(max-width: 639px) 45vw, (max-width: 1023px) 25vw, 190px'}
+        className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"/>
+      {item.available&&<span className="absolute left-2 top-2 rounded bg-accent px-2 py-1 text-[10px] font-bold">PLAYABLE</span>}
+    </div>
+    <div className="pt-2">
+      <p className="truncate text-sm font-semibold">{label(item)}</p>
+      <p className="mt-0.5 text-xs text-zinc-400">{year(item)} {item.vote_average?`· ★ ${item.vote_average.toFixed(1)}`:''}</p>
+    </div>
+  </Link>;
+}
