@@ -7,6 +7,6 @@ export async function GenreRecommendations({genre,type,exclude}:{genre?:number;t
   if(!genre)return null;
   const results:Title[]=await discover(`/discover/${type}`,{with_genres:genre,sort_by:'popularity.desc'});
   const items=await withAvailability(results.filter(x=>x.id!==exclude),type);
-  return <TitleRail title={type==='movie'?'More movies like this':'More shows like this'} items={items}
+  return <TitleRail title={type==='movie'?'More movies like this':'More shows like this'} items={items} mobileGrid
     href={`/browse/${type}?genre=${genre}`}/>;
 }
